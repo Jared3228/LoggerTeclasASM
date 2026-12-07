@@ -15,8 +15,6 @@ Aplicación en Windows escrita en ensamblador x64 (UASM) que corre en segundo pl
 │   └── main.asm           # Código en ensamblador (MASM/UASM)
 ├── arduino/
 │   └── proyecto_final.ino # Código del Arduino (C + registros ATmega328P)
-├── docs/
-│   └── diagramas/         # Documentación adicional y diagramas
 └── README.md              # Este archivo
 ```
 ## Cómo compilar y ejecutar
@@ -48,3 +46,8 @@ main.exe
   
 ## Video de demostración
 https://youtu.be/kiXK9oB-P7M
+
+## Códigos Morse
+
+'1' Activa grabando (Morse `"REC"`: `.-. . -.-.`)
+'0' Activa estado detenido (Morse `"STP"`: `... - .--.`)
