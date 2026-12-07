@@ -28,38 +28,38 @@ static inline char uart_leer() {
 }
 
 static inline void uart_enviar(char c) {
-  while (!(UCSR0A & (1 << UDRE0))) {         // Esperar buffer de transmisión vacío
+  while (!(UCSR0A & (1 << UDRE0))) {         // Esperar buffer de transmision vacío
   }
   UDR0 = c;                                  // Escribir byte a transmitir
 }
 
 static inline void apagar_ambos() {
-  PORTB &= ~((1 << PB5) | (1 << PB4)); // Apaga Pin13 y Pin12
+  PORTB &= ~((1 << PB5) | (1 << PB4));       // Apaga Pin13 y Pin12
   ledEncendido = false;
 }
 
-static inline void led_activo() {
+static inline void led_activo(Estado est, bool encendido) {
   apagar_ambos();
   ledEncendido = encendido;
-  if (!encendido){
+  if (!encendido) {
     return;
   }
   if (est == DETENIDO) {
-    PORTB |= (1 << PB5); // Morse para Pin13
+    PORTB |= (1 << PB5);                     // Morse para Pin13 (Detenido)
   } else {
-    PORTB |= (1 << PB4); // Morse para Pin12
+    PORTB |= (1 << PB4);                     // Morse para Pin12 (Grabando)
   }
 }
 
 void setup() {
-  DDRB |= (1 << PB5) | (1 << PB4); // Configurar Pin13 y Pin12 como salida
+  DDRB |= (1 << PB5) | (1 << PB4);           // Configurar Pin13 y Pin12 como salida
   apagar_ambos();
   uart_init_9600();
   tiempoAnterior = millis();
 }
 
 void loop() {
-  // 1. Atención inmediata a comandos UART
+  // 1. Atencion inmediata a comandos UART
   if (uart_hay_dato()) {
     char cmd = uart_leer();
     if (cmd == '1') {
@@ -74,10 +74,10 @@ void loop() {
       tiempoAnterior = millis();
       apagar_ambos();
       uart_enviar('A');
-    } 
+    }
   }
 
-  // 2. Maquina de estados no bloqueante para el parpadeo Morse
+  // 2. Maquina de estados para el parpadeo Morse
   unsigned long ahora = millis();
   const unsigned int* patron = (estadoActual == GRABANDO) ? patronGrabando : patronDetenido;
   int longitud = (estadoActual == GRABANDO) ? lenGrabando : lenDetenido;
